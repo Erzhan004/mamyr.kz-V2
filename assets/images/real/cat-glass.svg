@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" fill="none">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F2EFE6"/><stop offset="1" stop-color="#E4DFD2"/></linearGradient>
+<linearGradient id="roll" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#E8C84A"/><stop offset="1" stop-color="#C9A62E"/></linearGradient>
+</defs>
+<rect width="640" height="480" rx="28" fill="url(#bg)"/>
+<ellipse cx="320" cy="250" rx="210" ry="120" fill="#1C3324" opacity=".08"/>
+<rect x="140" y="150" width="360" height="170" rx="85" fill="url(#roll)"/>
+<rect x="165" y="175" width="310" height="120" rx="60" fill="#F3E08A" opacity=".55"/>
+<path d="M180 230c40-30 90-30 130 0s90 30 130 0" stroke="#8A7020" stroke-width="8" stroke-linecap="round" opacity=".35"/>
+<path d="M180 260c40-30 90-30 130 0s90 30 130 0" stroke="#8A7020" stroke-width="6" stroke-linecap="round" opacity=".25"/>
+<text x="200" y="380" font-family="Manrope,Arial,sans-serif" font-size="22" fill="#1C3324" font-weight="700">GLASS WOOL ROLL</text>
+</svg>

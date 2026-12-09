@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" fill="none">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#EAF1F4"/><stop offset="1" stop-color="#D8E4EA"/></linearGradient>
+</defs>
+<rect width="640" height="480" rx="28" fill="url(#bg)"/>
+<rect x="120" y="120" width="400" height="240" rx="16" fill="#2B4A63"/>
+<path d="M140 170c70 24 110-24 180 0s110-24 180 0v40c-70-24-110 24-180 0s-110 24-180 0v-40z" fill="#79A7C8" opacity=".85"/>
+<path d="M140 230c70 24 110-24 180 0s110-24 180 0v40c-70-24-110 24-180 0s-110 24-180 0v-40z" fill="#A9C9DD" opacity=".7"/>
+<path d="M140 290c70 24 110-24 180 0s110-24 180 0" stroke="#E8F2F8" stroke-width="3" opacity=".5"/>
+<text x="170" y="400" font-family="Manrope,Arial,sans-serif" font-size="20" fill="#1C3324" font-weight="700">VAPOR / HYDRO MEMBRANE</text>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" fill="none">
+<rect width="640" height="480" rx="28" fill="#E8EEEA"/>
+<rect x="292" y="90" width="56" height="260" rx="14" fill="#1C3324"/>
+<rect x="268" y="78" width="104" height="48" rx="12" fill="#9A7B45"/>
+<path d="M308 180h24M308 230h24M308 280h24" stroke="#D5E0D8" stroke-width="6" stroke-linecap="round"/>
+<text x="190" y="400" font-family="Manrope,Arial,sans-serif" font-size="20" fill="#1C3324" font-weight="700">DOWELS &amp; FIXINGS</text>
+</svg>
