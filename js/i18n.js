@@ -368,6 +368,11 @@
       const val = lookup(key);
       if (val != null) el.placeholder = val;
     });
+    scope.querySelectorAll("[data-i18n-aria]").forEach((el) => {
+      const key = el.getAttribute("data-i18n-aria");
+      const val = lookup(key);
+      if (val != null) el.setAttribute("aria-label", val);
+    });
     document.documentElement.lang = lang === "kz" ? "kk" : "ru";
     document.querySelectorAll(".lang__btn").forEach((btn) => {
       btn.classList.toggle("is-active", btn.dataset.lang === lang);
