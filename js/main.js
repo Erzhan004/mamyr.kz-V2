@@ -268,7 +268,9 @@
 
   function markActiveNav() {
     let path = location.pathname.split("/").pop() || "index.html";
-    if (path === "product.html") path = "catalog.html";
+    if (path === "product.html" || path === "brand.html" || path === "promo.html") {
+      path = "catalog.html";
+    }
     document.querySelectorAll("[data-nav]").forEach((a) => {
       const href = a.getAttribute("href");
       a.classList.toggle("is-active", href === path || (path === "" && href === "index.html"));

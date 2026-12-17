@@ -32,11 +32,15 @@
       '<div class="map-popup__row">' +
       address +
       "</div>" +
-      '<div class="map-popup__row map-popup__row--link"><a href="tel:' +
-      branch.phoneHref +
-      '">' +
-      branch.phone +
-      "</a></div>" +
+      '<div class="map-popup__row map-popup__row--link">' +
+      (branch.whatsapp
+        ? '<a href="' +
+          branch.whatsapp +
+          '" target="_blank" rel="noopener">' +
+          branch.phone +
+          " · WhatsApp</a>"
+        : '<a href="tel:' + branch.phoneHref + '">' + branch.phone + "</a>") +
+      "</div>" +
       '<div class="map-popup__row map-popup__row--link"><a href="mailto:' +
       branch.email +
       '">' +
@@ -425,6 +429,7 @@
           "</div>" +
           '<span class="branch-card__phone">' +
           b.phone +
+          (b.whatsapp ? " · WhatsApp" : "") +
           "</span></button>"
         );
       }).join("");

@@ -4,11 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Каталог — МАМЫР</title>
-  <meta name="description" content="Группа компаний МАМЫР — тепло-, гидро- и звукоизоляционные материалы в Казахстане." />
+  <meta name="description" content="Группа компаний МАМЫР — тепло-, паро-, гидро- и звукоизоляционные материалы в Казахстане." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,650&family=Manrope:wght@400;560;650;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=24" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap" rel="stylesheet" />
+  <link rel="icon" href="assets/images/favicon.png" />
+  <link rel="stylesheet" href="css/styles.css?v=28" />
 </head>
 <body>
   <div class="topbar">
@@ -54,11 +55,8 @@
   <header class="header">
     <div class="container header__inner">
       <a class="logo" href="index.html" aria-label="МАМЫР">
-        <img class="logo__mark" src="assets/images/logo-mark.svg" alt="" width="40" height="40" />
-        <span class="logo__text">
-          <span class="logo__name">МАМЫР</span>
-          <span class="logo__tag" data-i18n="logo.tag">Группа компаний</span>
-        </span>
+        <img class="logo__full logo__full--for-light" src="assets/images/logo-mamyr.png?v=2" alt="МАМЫР — группа компаний" width="506" height="172" />
+        <img class="logo__full logo__full--for-dark" src="assets/images/logo-mamyr-light.png?v=2" alt="" width="506" height="172" />
       </a>
       <nav class="nav" aria-label="Main">
         <a href="index.html" data-nav data-i18n="nav.home">Главная</a>
@@ -81,11 +79,8 @@
     <div class="mobile-nav__panel">
       <button class="mobile-nav__close" type="button" data-mobile-close aria-label="Close">×</button>
       <a class="logo" href="index.html" aria-label="МАМЫР">
-        <img class="logo__mark" src="assets/images/logo-mark.svg" alt="" width="40" height="40" />
-        <span class="logo__text">
-          <span class="logo__name">МАМЫР</span>
-          <span class="logo__tag" data-i18n="logo.tag">Группа компаний</span>
-        </span>
+        <img class="logo__full logo__full--for-light" src="assets/images/logo-mamyr.png?v=2" alt="МАМЫР — группа компаний" width="506" height="172" />
+        <img class="logo__full logo__full--for-dark" src="assets/images/logo-mamyr-light.png?v=2" alt="" width="506" height="172" />
       </a>
       <nav class="mobile-nav__links">
         <a href="index.html" data-i18n="nav.home">Главная</a>
@@ -121,47 +116,47 @@
     <section class="section section--paper">
       <div class="container">
         <div class="cats cats--puzzle reveal reveal-stagger">
-          <a class="cat cat--stone" href="#products" style="--tilt:-0.4deg">
+          <a class="cat cat--stone" href="#stone" data-cat="stone">
             <span class="cat__visual"><img src="assets/images/real/cat-stone.webp" alt="" width="160" height="120" loading="lazy" decoding="async" /></span>
             <span class="cat__body"><span><span class="cat__title" data-i18n="cat.stone">Каменная вата</span><span class="cat__meta">181</span></span><span class="cat__arrow" aria-hidden="true">→</span></span>
           </a>
-          <a class="cat cat--glass" href="#products" style="--tilt:0.5deg">
+          <a class="cat cat--glass" href="#glass" data-cat="glass">
             <span class="cat__visual"><img src="assets/images/real/cat-glass.webp" alt="" width="160" height="120" loading="lazy" decoding="async" /></span>
             <span class="cat__body"><span><span class="cat__title" data-i18n="cat.glass">Стекловолокно</span><span class="cat__meta">67</span></span><span class="cat__arrow" aria-hidden="true">→</span></span>
           </a>
-          <a class="cat cat--geo" href="#products" style="--tilt:-0.3deg">
+          <a class="cat cat--geo" href="#geo" data-cat="geo">
             <span class="cat__visual"><img src="assets/images/real/cat-geo.webp" alt="" width="160" height="120" loading="lazy" decoding="async" /></span>
             <span class="cat__body"><span><span class="cat__title" data-i18n="cat.geo">Геотекстиль</span><span class="cat__meta">3</span></span><span class="cat__arrow" aria-hidden="true">→</span></span>
           </a>
-          <a class="cat cat--vapor" href="#products" style="--tilt:0.4deg">
+          <a class="cat cat--vapor" href="#vapor" data-cat="vapor">
             <span class="cat__visual"><img src="assets/images/real/cat-vapor.webp" alt="" width="160" height="120" loading="lazy" decoding="async" /></span>
             <span class="cat__body"><span><span class="cat__title" data-i18n="cat.vapor">Паро-влагоизоляция</span><span class="cat__meta">43</span></span><span class="cat__arrow" aria-hidden="true">→</span></span>
           </a>
-          <a class="cat cat--xps" href="#products" style="--tilt:-0.5deg">
+          <a class="cat cat--xps" href="#xps" data-cat="xps">
             <span class="cat__visual"><img src="assets/images/real/cat-xps.webp" alt="" width="160" height="120" loading="lazy" decoding="async" /></span>
             <span class="cat__body"><span><span class="cat__title" data-i18n="cat.xps">XPS</span><span class="cat__meta">15</span></span><span class="cat__arrow" aria-hidden="true">→</span></span>
           </a>
-          <a class="cat cat--rubber" href="#products" style="--tilt:0.35deg">
+          <a class="cat cat--rubber" href="#rubber" data-cat="rubber">
             <span class="cat__visual"><img src="assets/images/real/cat-rubber.webp" alt="" width="160" height="120" loading="lazy" decoding="async" /></span>
             <span class="cat__body"><span><span class="cat__title" data-i18n="cat.rubber">Каучуковая изоляция</span><span class="cat__meta">7</span></span><span class="cat__arrow" aria-hidden="true">→</span></span>
           </a>
-          <a class="cat cat--tech" href="#products" style="--tilt:-0.25deg">
+          <a class="cat cat--tech" href="#tech" data-cat="tech">
             <span class="cat__visual"><img src="assets/images/real/cat-tech.webp" alt="" width="160" height="120" loading="lazy" decoding="async" /></span>
             <span class="cat__body"><span><span class="cat__title" data-i18n="cat.tech">Техническая изоляция</span><span class="cat__meta">13</span></span><span class="cat__arrow" aria-hidden="true">→</span></span>
           </a>
-          <a class="cat cat--izodom" href="#products" style="--tilt:0.45deg">
+          <a class="cat cat--izodom" href="#izodom" data-cat="izodom">
             <span class="cat__visual"><img src="assets/images/real/cat-izodom.webp" alt="" width="160" height="120" loading="lazy" decoding="async" /></span>
             <span class="cat__body"><span><span class="cat__title" data-i18n="cat.izodom">Изодом / Стеклоткани</span><span class="cat__meta">8</span></span><span class="cat__arrow" aria-hidden="true">→</span></span>
           </a>
-          <a class="cat cat--cover" href="#products" style="--tilt:-0.4deg">
+          <a class="cat cat--cover" href="#cover" data-cat="cover">
             <span class="cat__visual"><img src="assets/images/real/cat-cover.webp" alt="" width="160" height="120" loading="lazy" decoding="async" /></span>
             <span class="cat__body"><span><span class="cat__title" data-i18n="cat.cover">Укрывные материалы</span><span class="cat__meta">24</span></span><span class="cat__arrow" aria-hidden="true">→</span></span>
           </a>
-          <a class="cat cat--dowel" href="#products" style="--tilt:0.3deg">
+          <a class="cat cat--dowel" href="#dowel" data-cat="dowel">
             <span class="cat__visual"><img src="assets/images/real/cat-dowel.webp" alt="" width="160" height="120" loading="lazy" decoding="async" /></span>
             <span class="cat__body"><span><span class="cat__title" data-i18n="cat.dowel">Дюбели и крепёж</span><span class="cat__meta">9</span></span><span class="cat__arrow" aria-hidden="true">→</span></span>
           </a>
-          <a class="cat cat--other" href="#products" style="--tilt:-0.35deg">
+          <a class="cat cat--other" href="#other" data-cat="other">
             <span class="cat__visual"><img src="assets/images/real/cat-other.webp" alt="" width="160" height="120" loading="lazy" decoding="async" /></span>
             <span class="cat__body"><span><span class="cat__title" data-i18n="cat.other">Сопутствующие товары</span><span class="cat__meta">21</span></span><span class="cat__arrow" aria-hidden="true">→</span></span>
           </a>
@@ -171,14 +166,19 @@
 
     <section class="section" id="products">
       <div class="container">
+        <div class="category-view reveal" data-category-view hidden>
+          <span class="section__eyebrow" data-i18n="cats.eyebrow">Продукция</span>
+          <h2 data-category-title></h2>
+          <p data-category-lead></p>
+        </div>
         <div class="products-head reveal">
           <div>
-            <h2 data-i18n="products.title">Популярные позиции</h2>
+            <h2 data-products-title data-i18n="products.title">Популярные позиции</h2>
             <p data-i18n="products.lead">Наличие и цену уточнит менеджер вашего города.</p>
           </div>
         </div>
         <div class="products products--mosaic reveal reveal-stagger">
-          <a class="product-card" href="product.html">
+          <a class="product-card" data-cat="stone" href="product.html?id=izoterm">
             <span class="product-card__media"><img src="assets/images/real/prod-1.webp" alt="" width="320" height="240" loading="lazy" decoding="async" /></span>
             <span class="product-card__body">
               <span class="product-card__brand">IZOTERM</span>
@@ -190,7 +190,7 @@
               </span>
             </span>
           </a>
-          <a class="product-card" href="product.html">
+          <a class="product-card" data-cat="tech" href="product.html?id=techno">
             <span class="product-card__media"><img src="assets/images/real/prod-2.webp" alt="" width="320" height="240" loading="lazy" decoding="async" /></span>
             <span class="product-card__body">
               <span class="product-card__brand">Технониколь</span>
@@ -202,7 +202,7 @@
               </span>
             </span>
           </a>
-          <a class="product-card" href="product.html">
+          <a class="product-card" data-cat="xps" href="product.html?id=penoplex">
             <span class="product-card__media"><img src="assets/images/real/prod-3.webp" alt="" width="320" height="240" loading="lazy" decoding="async" /></span>
             <span class="product-card__body">
               <span class="product-card__brand">Пеноплэкс</span>
@@ -214,7 +214,7 @@
               </span>
             </span>
           </a>
-          <a class="product-card" href="product.html">
+          <a class="product-card" data-cat="rubber" href="product.html?id=misot">
             <span class="product-card__media"><img src="assets/images/real/prod-4.webp" alt="" width="320" height="240" loading="lazy" decoding="async" /></span>
             <span class="product-card__body">
               <span class="product-card__brand">MISOT</span>
@@ -232,7 +232,7 @@
 
     <aside class="promo-band reveal" aria-label="Акции">
       <div class="container">
-        <a class="promo-hero" href="catalog.html">
+        <a class="promo-hero" href="promo.html">
           <div class="promo-hero__copy">
             <span class="promo-kicker" data-i18n="promo.kicker">Акция месяца</span>
             <strong class="promo-hero__brand">URSA</strong>
@@ -241,23 +241,23 @@
           <span class="promo-hero__cta" data-i18n="promo.more">Смотреть условия</span>
         </a>
         <div class="promo-rail" tabindex="0">
-          <a class="promo-card promo-card--a" href="product.html">
+          <a class="promo-card promo-card--a" href="product.html?id=izoterm">
             <span class="promo-card__brand">IZOTERM</span>
             <span class="promo-card__offer" data-i18n="promo.izoterm">Минплита со склада в вашем городе</span>
           </a>
-          <a class="promo-card promo-card--b" href="catalog.html">
+          <a class="promo-card promo-card--b" href="brand.html?id=technonicol">
             <span class="promo-card__brand">Технониколь</span>
             <span class="promo-card__offer" data-i18n="promo.techno">Техническая изоляция под объект</span>
           </a>
-          <a class="promo-card promo-card--c" href="catalog.html">
+          <a class="promo-card promo-card--c" href="brand.html?id=penoplex">
             <span class="promo-card__brand">Пеноплэкс</span>
             <span class="promo-card__offer" data-i18n="promo.penoplex">XPS для фундамента и пола</span>
           </a>
-          <a class="promo-card promo-card--d" href="catalog.html">
+          <a class="promo-card promo-card--d" href="brand.html?id=ecover">
             <span class="promo-card__brand">Эковер</span>
             <span class="promo-card__offer" data-i18n="promo.ecover">Каменная вата для частного дома</span>
           </a>
-          <a class="promo-card promo-card--e" href="catalog.html">
+          <a class="promo-card promo-card--e" href="brand.html?id=isospan">
             <span class="promo-card__brand">Изоспан</span>
             <span class="promo-card__offer" data-i18n="promo.isospan">Мембраны и плёнки в наличии</span>
           </a>
@@ -271,13 +271,10 @@
       <div class="footer__grid">
         <div>
           <a class="logo" href="index.html">
-            <img class="logo__mark" src="assets/images/logo-mark.svg" alt="" width="40" height="40" />
-            <span class="logo__text">
-              <span class="logo__name">МАМЫР</span>
-              <span class="logo__tag" data-i18n="logo.tag">Группа компаний</span>
-            </span>
+            <img class="logo__full logo__full--for-light" src="assets/images/logo-mamyr.png?v=2" alt="МАМЫР — группа компаний" width="506" height="172" />
+        <img class="logo__full logo__full--for-dark" src="assets/images/logo-mamyr-light.png?v=2" alt="" width="506" height="172" />
           </a>
-          <p class="footer__about" data-i18n="footer.about">Тепло-, гидро- и звукоизоляционные материалы для строительства с 1996 года.</p>
+          <p class="footer__about" data-i18n="footer.about">Тепло-, паро-, гидро- и звукоизоляционные материалы для строительства с 1996 года.</p>
         </div>
         <div>
           <h3 data-i18n="footer.company">Компания</h3>
@@ -290,8 +287,8 @@
           <h3 data-i18n="footer.products">Продукция</h3>
           <div class="footer__links">
             <a href="catalog.html" data-i18n="nav.catalog">Каталог</a>
-            <a href="product.html">URSA</a>
-            <a href="catalog.html">IZOTERM</a>
+            <a href="brand.html?id=ursa">URSA</a>
+            <a href="brand.html?id=izoterm">IZOTERM</a>
           </div>
         </div>
         <div>
@@ -317,9 +314,11 @@
     </div>
   </footer>
 
-  <script src="js/branches.js?v=24"></script>
-  <script src="js/i18n.js?v=24"></script>
-  <script src="js/map.js?v=24"></script>
-  <script src="js/main.js?v=24"></script>
+  <script src="js/branches.js?v=26"></script>
+  <script src="js/i18n.js?v=26"></script>
+  <script src="js/map.js?v=26"></script>
+  <script src="js/destinations.js?v=26"></script>
+  <script src="js/history.js?v=26"></script>
+  <script src="js/main.js?v=26"></script>
 </body>
 </html>

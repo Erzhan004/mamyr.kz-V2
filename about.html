@@ -4,11 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>О компании — МАМЫР</title>
-  <meta name="description" content="Группа компаний МАМЫР — тепло-, гидро- и звукоизоляционные материалы в Казахстане." />
+  <meta name="description" content="Группа компаний МАМЫР — тепло-, паро-, гидро- и звукоизоляционные материалы в Казахстане." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,650&family=Manrope:wght@400;560;650;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=24" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap" rel="stylesheet" />
+  <link rel="icon" href="assets/images/favicon.png" />
+  <link rel="stylesheet" href="css/styles.css?v=28" />
 </head>
 <body>
   <div class="topbar">
@@ -54,11 +55,8 @@
   <header class="header">
     <div class="container header__inner">
       <a class="logo" href="index.html" aria-label="МАМЫР">
-        <img class="logo__mark" src="assets/images/logo-mark.svg" alt="" width="40" height="40" />
-        <span class="logo__text">
-          <span class="logo__name">МАМЫР</span>
-          <span class="logo__tag" data-i18n="logo.tag">Группа компаний</span>
-        </span>
+        <img class="logo__full logo__full--for-light" src="assets/images/logo-mamyr.png?v=2" alt="МАМЫР — группа компаний" width="506" height="172" />
+        <img class="logo__full logo__full--for-dark" src="assets/images/logo-mamyr-light.png?v=2" alt="" width="506" height="172" />
       </a>
       <nav class="nav" aria-label="Main">
         <a href="index.html" data-nav data-i18n="nav.home">Главная</a>
@@ -81,11 +79,8 @@
     <div class="mobile-nav__panel">
       <button class="mobile-nav__close" type="button" data-mobile-close aria-label="Close">×</button>
       <a class="logo" href="index.html" aria-label="МАМЫР">
-        <img class="logo__mark" src="assets/images/logo-mark.svg" alt="" width="40" height="40" />
-        <span class="logo__text">
-          <span class="logo__name">МАМЫР</span>
-          <span class="logo__tag" data-i18n="logo.tag">Группа компаний</span>
-        </span>
+        <img class="logo__full logo__full--for-light" src="assets/images/logo-mamyr.png?v=2" alt="МАМЫР — группа компаний" width="506" height="172" />
+        <img class="logo__full logo__full--for-dark" src="assets/images/logo-mamyr-light.png?v=2" alt="" width="506" height="172" />
       </a>
       <nav class="mobile-nav__links">
         <a href="index.html" data-i18n="nav.home">Главная</a>
@@ -121,34 +116,30 @@
     <section class="section section--paper">
       <div class="container">
         <div class="prose reveal">
-          <p data-i18n="page.about.p1">Основанная в 1996 году, группа компаний МАМЫР поставляет высококачественные тепло-, гидро- и звукоизоляционные материалы из СНГ, Европы и Казахстана: URSA, Baswool, Эковер, Izoterm, Технониколь, Пеноплэкс, Misot-Flex, Изоспан и другие.</p>
+          <p data-i18n="page.about.p1">Основанная в 1996 году, группа компаний МАМЫР поставляет высококачественные тепло-, паро-, гидро- и звукоизоляционные материалы из СНГ, Европы и Казахстана: URSA, Baswool, Эковер, Izoterm, Технониколь, Пеноплэкс, Misot-Flex, Изоспан и другие.</p>
           <p data-i18n="page.about.p2">Благодаря представительствам в 11 городах мы обеспечиваем прямую поставку практически в любой населённый пункт. Консультации, расчёт количества материала и техническая поддержка — часть нашей работы.</p>
           <p data-i18n="page.about.p3">Мы работаем со строительными компаниями, торговыми точками и частными заказчиками. Наш принцип — экологичность, экономичность и качество.</p>
         </div>
         <div class="stats-row reveal">
           <div class="stat-box"><strong>1996</strong><span data-i18n="hero.stat1">год основания</span></div>
-          <div class="stat-box"><strong>11</strong><span data-i18n="hero.stat2">городов — филиалы</span></div>
+          <div class="stat-box"><strong>11</strong><span data-i18n="hero.stat2">городов Казахстана — филиалы и региональные склады</span></div>
           <div class="stat-box"><strong>20 000+</strong><span data-i18n="hero.stat3">участников рынка</span></div>
           <div class="stat-box"><strong>30+</strong><span data-i18n="hero.stat4">лет на рынке</span></div>
         </div>
       </div>
     </section>
 
-    <section class="section section--sage">
+    <section class="section" id="history">
       <div class="container">
         <div class="section__head reveal">
-          <span class="section__eyebrow" data-i18n="map.eyebrow">География</span>
-          <h2 data-i18n="map.title">Филиалы по Казахстану</h2>
-          <p data-i18n="map.lead">Наведите или нажмите на точку — откроются контакты филиала.</p>
+          <span class="section__eyebrow" data-i18n="history.eyebrow">С 1996 года</span>
+          <h2 data-i18n="history.title">История компании</h2>
+          <p data-i18n="history.lead">Как МАМЫР вырос из алматинской компании в сеть филиалов и складов по Казахстану.</p>
         </div>
-        <div class="map-block reveal">
-          <div data-kz-map data-kz-map-primary></div>
-          <div class="map-meta">
-            <a class="btn btn--outline" href="contacts.html" data-i18n="map.all">Все контакты</a>
-          </div>
-        </div>
+        <ol class="timeline reveal" data-history="full"></ol>
       </div>
     </section>
+
   </main>
 
   <footer class="footer">
@@ -156,13 +147,10 @@
       <div class="footer__grid">
         <div>
           <a class="logo" href="index.html">
-            <img class="logo__mark" src="assets/images/logo-mark.svg" alt="" width="40" height="40" />
-            <span class="logo__text">
-              <span class="logo__name">МАМЫР</span>
-              <span class="logo__tag" data-i18n="logo.tag">Группа компаний</span>
-            </span>
+            <img class="logo__full logo__full--for-light" src="assets/images/logo-mamyr.png?v=2" alt="МАМЫР — группа компаний" width="506" height="172" />
+        <img class="logo__full logo__full--for-dark" src="assets/images/logo-mamyr-light.png?v=2" alt="" width="506" height="172" />
           </a>
-          <p class="footer__about" data-i18n="footer.about">Тепло-, гидро- и звукоизоляционные материалы для строительства с 1996 года.</p>
+          <p class="footer__about" data-i18n="footer.about">Тепло-, паро-, гидро- и звукоизоляционные материалы для строительства с 1996 года.</p>
         </div>
         <div>
           <h3 data-i18n="footer.company">Компания</h3>
@@ -175,8 +163,8 @@
           <h3 data-i18n="footer.products">Продукция</h3>
           <div class="footer__links">
             <a href="catalog.html" data-i18n="nav.catalog">Каталог</a>
-            <a href="product.html">URSA</a>
-            <a href="catalog.html">IZOTERM</a>
+            <a href="brand.html?id=ursa">URSA</a>
+            <a href="brand.html?id=izoterm">IZOTERM</a>
           </div>
         </div>
         <div>
@@ -202,9 +190,9 @@
     </div>
   </footer>
 
-  <script src="js/branches.js?v=24"></script>
-  <script src="js/i18n.js?v=24"></script>
-  <script src="js/map.js?v=24"></script>
-  <script src="js/main.js?v=24"></script>
+  <script src="js/i18n.js?v=26"></script>
+  <script src="js/destinations.js?v=26"></script>
+  <script src="js/history.js?v=26"></script>
+  <script src="js/main.js?v=26"></script>
 </body>
 </html>
