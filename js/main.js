@@ -475,10 +475,7 @@
     const social = window.MamyrSocial || {};
     document.querySelectorAll("[data-social]").forEach(function (link) {
       const url = social[link.getAttribute("data-social")] || "";
-      if (!url) {
-        link.remove();
-        return;
-      }
+      if (!url) return;
       link.href = url;
     });
   }
