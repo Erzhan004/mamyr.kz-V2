@@ -3,6 +3,8 @@
  */
 (function () {
   const THEME_KEY = "mamyr-theme";
+  // TODO: подключить Bitrix24 / email / Telegram webhook
+  const LEAD_ENDPOINT = "";
 
   function toast(message) {
     let el = document.querySelector(".toast");
@@ -189,6 +191,23 @@
     });
   }
 
+  function submitLead(payload) {
+    console.info("lead", payload);
+    if (!LEAD_ENDPOINT) {
+      return Promise.resolve({ demo: true });
+    }
+    return fetch(LEAD_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    }).then(function (res) {
+      if (!res.ok) throw new Error("lead failed");
+      return res.json().catch(function () {
+        return {};
+      });
+    });
+  }
+
   function initStubs() {
     document.querySelectorAll("[data-stub]").forEach((el) => {
       el.addEventListener("click", (e) => {
@@ -212,6 +231,16 @@
         }
       });
 
+      const demoNote = form.querySelector("[data-demo-note]");
+      const debug = new URLSearchParams(location.search).get("debug") === "1";
+      const showDemo = function () {
+        if (!demoNote || LEAD_ENDPOINT || !debug) return;
+        demoNote.hidden = false;
+        demoNote.textContent = t("cta.demo", "Демо-режим: заявка не отправляется");
+      };
+      showDemo();
+      document.addEventListener("mamyr:lang", showDemo);
+
       form.addEventListener("submit", (e) => {
         e.preventDefault();
         if (!validateForm(form)) {
@@ -226,10 +255,31 @@
           }
           return;
         }
-        toast(t("toast.sent", "Заявка принята. Спасибо!"));
-        form.reset();
-        clearFormErrors(form);
-        resetFancySelects(form);
+        const button = form.querySelector('[type="submit"]');
+        const payload = {};
+        new FormData(form).forEach(function (value, key) {
+          payload[key] = value;
+        });
+        if (button) {
+          button.disabled = true;
+          button.textContent = t("cta.sending", "Отправляем…");
+        }
+        submitLead(payload)
+          .then(function () {
+            toast(t("toast.sent", "Заявка принята. Спасибо!"));
+            form.reset();
+            clearFormErrors(form);
+            resetFancySelects(form);
+          })
+          .catch(function () {
+            toast(t("toast.fail", "Не удалось отправить, позвоните нам +7 (708) 708 88 11"));
+          })
+          .finally(function () {
+            if (button) {
+              button.disabled = false;
+              button.textContent = t("cta.submit", "Отправить заявку");
+            }
+          });
       });
     });
   }

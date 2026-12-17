@@ -305,6 +305,8 @@
       view.hidden = true;
       if (productsHead) productsHead.hidden = false;
       if (grid) grid.hidden = false;
+      const emptyAll = document.querySelector("[data-category-empty]");
+      if (emptyAll) emptyAll.hidden = true;
       cards.forEach(function (card) {
         card.hidden = false;
       });
@@ -320,7 +322,28 @@
       if (match) shown += 1;
     });
     if (productsTitle) productsTitle.textContent = pick(cat.title);
-    if (productsHead) productsHead.hidden = shown === 0;
+    if (productsHead) productsHead.hidden = false;
+    let empty = document.querySelector("[data-category-empty]");
+    if (!empty && grid && grid.parentElement) {
+      empty = document.createElement("div");
+      empty.className = "category-empty";
+      empty.setAttribute("data-category-empty", "");
+      empty.hidden = true;
+      empty.innerHTML =
+        '<p data-i18n="cats.empty"></p><div class="category-empty__actions">' +
+        '<a class="btn btn--gold" href="#request" data-i18n="nav.request"></a>' +
+        '<a class="btn btn--outline" href="tel:+77087088811" data-i18n="cats.call"></a></div>';
+      grid.insertAdjacentElement("afterend", empty);
+    }
+    if (empty) {
+      empty.hidden = shown !== 0;
+      const note = empty.querySelector("p");
+      const ask = empty.querySelector('[data-i18n="nav.request"]');
+      const call = empty.querySelector('[data-i18n="cats.call"]');
+      if (note) note.textContent = (global.MamyrI18n && MamyrI18n.t("cats.empty")) || "";
+      if (ask) ask.textContent = (global.MamyrI18n && MamyrI18n.t("nav.request")) || "";
+      if (call) call.textContent = (global.MamyrI18n && MamyrI18n.t("cats.call")) || "";
+    }
     if (grid) grid.hidden = shown === 0;
     if (scroll) view.scrollIntoView({ behavior: "smooth", block: "start" });
   }

@@ -5,7 +5,7 @@
 
 @font-face {
   font-family: "Gilroy";
-  src: url("../fonts/Gilroy-SemiBold.woff2") format("woff2");
+  src: url("../assets/fonts/Gilroy-SemiBold.woff2") format("woff2");
   font-weight: 500 650;
   font-style: normal;
   font-display: swap;
@@ -13,7 +13,7 @@
 
 @font-face {
   font-family: "Gilroy";
-  src: url("../fonts/Gilroy-Bold.woff2") format("woff2");
+  src: url("../assets/fonts/Gilroy-Bold.woff2") format("woff2");
   font-weight: 700 800;
   font-style: normal;
   font-display: swap;
@@ -734,6 +734,10 @@ html[data-theme="dark"] .mobile-nav .logo__full--for-dark {
   margin-bottom: 0.65rem;
 }
 
+html[data-theme="dark"] .section__eyebrow {
+  color: var(--gold);
+}
+
 .section--green .section__eyebrow,
 .page-hero--promo .section__eyebrow {
   color: var(--gold);
@@ -895,7 +899,7 @@ html[data-theme="dark"] .mobile-nav .logo__full--for-dark {
   display: grid;
   place-items: center;
   border-radius: 50%;
-  color: var(--gold);
+  color: var(--green);
   background: rgba(245, 193, 70, 0.12);
   font-size: 1rem;
   transition: transform 0.35s var(--ease), background 0.3s ease;
@@ -996,7 +1000,7 @@ html[data-theme="dark"] .mobile-nav .logo__full--for-dark {
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--green);
 }
 
 .product-card__title {
@@ -1108,7 +1112,7 @@ html[data-theme="dark"] .mobile-nav .logo__full--for-dark {
 }
 
 .product-info__crumb a:hover {
-  color: var(--gold);
+  color: var(--green);
 }
 
 .product-info__brand {
@@ -1117,7 +1121,7 @@ html[data-theme="dark"] .mobile-nav .logo__full--for-dark {
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--green);
   margin-bottom: 0.55rem;
 }
 
@@ -1650,7 +1654,7 @@ html[data-theme="dark"] .map-shell {
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--green);
   background: rgba(245, 193, 70, 0.12);
 }
 
@@ -1678,8 +1682,8 @@ html[data-theme="dark"] .map-shell {
 }
 
 .map-popup__row--link a:hover {
-  color: var(--gold);
-  border-bottom-color: rgba(245, 193, 70, 0.45);
+  color: var(--green);
+  border-bottom-color: rgba(0, 58, 17, 0.35);
 }
 
 .map-popup__close {
@@ -1730,7 +1734,7 @@ html[data-theme="dark"] .map-shell {
 
 .map-meta a {
   font-weight: 650;
-  color: var(--gold);
+  color: var(--green);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2224,7 +2228,7 @@ html[data-theme="dark"] .map-shell {
 }
 
 .contact-phone a:hover {
-  color: var(--gold);
+  color: var(--green-soft);
 }
 
 /* ---------- Footer ---------- */
@@ -3163,6 +3167,44 @@ html[data-theme="dark"] .product-card:hover {
   font-weight: 700;
   color: var(--brand);
   margin-bottom: 0.25rem;
+}
+
+html[data-theme="dark"] .timeline__year {
+  color: var(--gold-soft);
+}
+
+#request {
+  scroll-margin-top: calc(var(--topbar-h) + var(--header-h) + 16px);
+}
+
+.form__demo {
+  margin: 0.35rem 0 0;
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.form--light .form__demo {
+  color: var(--ink-mute);
+}
+
+.category-empty {
+  margin-top: 0.5rem;
+  padding: 1.25rem 1.3rem;
+  border-radius: 18px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+
+.category-empty p {
+  color: var(--ink);
+  max-width: 52ch;
+}
+
+.category-empty__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
 }
 
 .timeline__text {
