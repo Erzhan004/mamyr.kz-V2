@@ -150,22 +150,22 @@
             <div class="form__row">
               <label for="promo-name" data-i18n="cta.name">Ваше имя</label>
               <input id="promo-name" type="text" name="name" autocomplete="name" data-mask="name" data-validate="name" maxlength="60" data-i18n-placeholder="cta.name" placeholder="Ваше имя" />
-              <span class="form__error" data-error-for="name" hidden></span>
+              <span class="form__error" role="alert" data-error-for="name" hidden></span>
             </div>
             <div class="form__row">
               <label for="promo-phone" data-i18n="cta.phone">Телефон</label>
               <input id="promo-phone" type="tel" name="phone" autocomplete="tel" inputmode="tel" data-mask="phone" data-validate="phone" maxlength="18" placeholder="+7 (___) ___-__-__" />
-              <span class="form__error" data-error-for="phone" hidden></span>
+              <span class="form__error" role="alert" data-error-for="phone" hidden></span>
             </div>
             <div class="form__row">
               <label for="promo-city" data-i18n="cta.city">Город</label>
               <select id="promo-city" name="city" data-city-select data-validate="city"></select>
-              <span class="form__error" data-error-for="city" hidden></span>
+              <span class="form__error" role="alert" data-error-for="city" hidden></span>
             </div>
             <div class="form__row">
               <label for="promo-msg" data-i18n="cta.msg">Комментарий</label>
               <textarea id="promo-msg" name="message" rows="3" data-validate="message" maxlength="500" data-i18n-placeholder="cta.msg" placeholder="Комментарий"></textarea>
-              <span class="form__error" data-error-for="message" hidden></span>
+              <span class="form__error" role="alert" data-error-for="message" hidden></span>
             </div>
             <button class="btn btn--gold" type="submit" data-i18n="cta.submit">Отправить заявку</button>
             <p class="form__note" data-i18n="cta.note">Мы свяжемся с вами в ближайшее время.</p>
