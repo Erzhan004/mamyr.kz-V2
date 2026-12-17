@@ -3321,3 +3321,7 @@ html:not(.js) .reveal {
     transform: translate(-50%, -50%);
   }
 }
+
+[hidden] {
+  display: none !important;
+}
