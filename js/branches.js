@@ -1,6 +1,16 @@
 /**
  * Branch data for МАМЫР — 11 cities across Kazakhstan.
  */
+// TODO: подставить реальные ссылки клиента
+window.MamyrSocial = {
+  whatsapp: "https://wa.me/77087088811",
+  instagram: "",
+  facebook: "",
+  telegram: "",
+  youtube: "",
+  vk: "",
+};
+
 window.MamyrBranches = [
   {
     id: "almaty",

@@ -1177,6 +1177,20 @@ html[data-theme="dark"] .section__eyebrow {
   margin-bottom: 1.25rem;
 }
 
+.product-missing {
+  padding: 1.5rem 0 0.5rem;
+}
+
+.product-missing h1 {
+  margin-bottom: 0.7rem;
+}
+
+.product-missing p {
+  color: var(--ink-mute);
+  margin-bottom: 1rem;
+  max-width: 46ch;
+}
+
 .product-note {
   font-size: 0.88rem;
   color: var(--ink-mute);

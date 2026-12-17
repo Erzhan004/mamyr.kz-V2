@@ -356,6 +356,49 @@
     });
   }
 
+  function initBranchPhones() {
+    const list = window.MamyrBranches || [];
+    document.querySelectorAll("[data-branch-phone]").forEach(function (link) {
+      const branch = list.find(function (item) {
+        return item.id === link.getAttribute("data-branch-phone");
+      });
+      if (!branch) return;
+      link.textContent = branch.phone;
+      link.setAttribute("href", "tel:" + branch.phoneHref);
+    });
+  }
+
+  function initSocial() {
+    const social = window.MamyrSocial || {};
+    document.querySelectorAll("[data-social]").forEach(function (link) {
+      const url = social[link.getAttribute("data-social")] || "";
+      if (!url) {
+        link.remove();
+        return;
+      }
+      link.href = url;
+    });
+  }
+
+  function initLeadPrefill() {
+    const id = new URLSearchParams(location.search).get("product");
+    const field = document.querySelector('form[data-demo-form] [name="message"]');
+    if (!id || !field || !window.MamyrDestinations || !MamyrDestinations.getProduct) return;
+    const fill = function () {
+      const item = MamyrDestinations.getProduct(id);
+      if (!item || !item.title) return;
+      const code = (window.MamyrI18n && MamyrI18n.getLang()) || "ru";
+      const title = item.title[code] || item.title.ru || "";
+      const prefix = t("prod.interest", "Интересует: ");
+      if (!field.value || field.dataset.prefill === "1") {
+        field.value = prefix + title;
+        field.dataset.prefill = "1";
+      }
+    };
+    fill();
+    document.addEventListener("mamyr:lang", fill);
+  }
+
   function initSmartTopbar() {
     const topbar = document.querySelector(".topbar");
     if (!topbar) return;
@@ -403,6 +446,9 @@
   document.addEventListener("DOMContentLoaded", () => {
     initTheme();
     if (window.MamyrI18n) MamyrI18n.init();
+    initBranchPhones();
+    initSocial();
+    initLeadPrefill();
     initMobileNav();
     initSmartTopbar();
     initMasks();

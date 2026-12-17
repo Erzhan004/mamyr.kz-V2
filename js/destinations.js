@@ -182,12 +182,10 @@
         ru: "Каменная вата IZOTERM со склада МАМЫР: стены, перекрытия и кровля.",
         kz: "МАМЫР қоймасындағы IZOTERM тас мақтасы: қабырға, жабын және шатыр.",
       },
-      specs: [
-        ["Плотность", "15 кг/м³"],
-        ["λD", "0,037 Вт/(м·К)"],
-        ["Размер", "1230×610×50"],
-        ["В упаковке", "10,51 м²"],
-      ],
+      specs: {
+        ru: [["Плотность", "15 кг/м³"], ["λD", "0,037 Вт/(м·К)"], ["Размер", "1230×610×50"], ["В упаковке", "10,51 м²"]],
+        kz: [["Тығыздық", "15 кг/м³"], ["λD", "0,037 Вт/(м·К)"], ["Өлшем", "1230×610×50"], ["Қаптамада", "10,51 м²"]],
+      },
     },
     ursa: {
       brand: "URSA",
@@ -198,12 +196,10 @@
         ru: "Рулонная теплоизоляция URSA на основе стекловолокна для кровли и фасада.",
         kz: "Шатыр мен фасадқа арналған шыны талшықты URSA орамды жылу оқшаулауы.",
       },
-      specs: [
-        ["Линейка", "GEO"],
-        ["Форма", "Рулон"],
-        ["Назначение", "Кровля и фасад"],
-        ["Наличие", "По городу"],
-      ],
+      specs: {
+        ru: [["Линейка", "GEO"], ["Форма", "Рулон"], ["Назначение", "Кровля и фасад"], ["Наличие", "По городу"]],
+        kz: [["Желі", "GEO"], ["Пішін", "Орам"], ["Мақсаты", "Шатыр және фасад"], ["Бар-жоғы", "Қала бойынша"]],
+      },
     },
     techno: {
       brand: "Технониколь",
@@ -214,12 +210,10 @@
         ru: "Техническая изоляция для трубопроводов и оборудования.",
         kz: "Құбыр мен жабдыққа арналған техникалық оқшаулау.",
       },
-      specs: [
-        ["Тип", "Мат прошивной"],
-        ["Бренд", "Технониколь"],
-        ["Назначение", "Трубопроводы"],
-        ["Наличие", "Под объект"],
-      ],
+      specs: {
+        ru: [["Тип", "Мат прошивной"], ["Бренд", "Технониколь"], ["Назначение", "Трубопроводы"], ["Наличие", "Под объект"]],
+        kz: [["Түрі", "Тігілген төсеніш"], ["Бренд", "Технониколь"], ["Мақсаты", "Құбырлар"], ["Бар-жоғы", "Нысанға"]],
+      },
     },
     penoplex: {
       brand: "Пеноплэкс",
@@ -230,12 +224,10 @@
         ru: "XPS для цоколя, пола и отмостки.",
         kz: "Цоколь, еден және отмосткаға арналған XPS.",
       },
-      specs: [
-        ["Тип", "XPS"],
-        ["Серия", "Фундамент"],
-        ["Назначение", "Цоколь и пол"],
-        ["Наличие", "По городу"],
-      ],
+      specs: {
+        ru: [["Тип", "XPS"], ["Серия", "Фундамент"], ["Назначение", "Цоколь и пол"], ["Наличие", "По городу"]],
+        kz: [["Түрі", "XPS"], ["Серия", "Фундамент"], ["Мақсаты", "Цоколь және еден"], ["Бар-жоғы", "Қала бойынша"]],
+      },
     },
     misot: {
       brand: "MISOT",
@@ -246,12 +238,10 @@
         ru: "Каучуковая изоляция для инженерных систем.",
         kz: "Инженерлік жүйелерге арналған каучук оқшаулау.",
       },
-      specs: [
-        ["Тип", "Каучук"],
-        ["Бренд", "Misot-Flex"],
-        ["Назначение", "Инженерные системы"],
-        ["Наличие", "По городу"],
-      ],
+      specs: {
+        ru: [["Тип", "Каучук"], ["Бренд", "Misot-Flex"], ["Назначение", "Инженерные системы"], ["Наличие", "По городу"]],
+        kz: [["Түрі", "Каучук"], ["Бренд", "Misot-Flex"], ["Мақсаты", "Инженерлік жүйелер"], ["Бар-жоғы", "Қала бойынша"]],
+      },
     },
     ecover: {
       brand: "Эковер",
@@ -262,12 +252,10 @@
         ru: "Каменная вата Эковер для частного дома.",
         kz: "Жеке үйге арналған Эковер тас мақтасы.",
       },
-      specs: [
-        ["Тип", "Каменная вата"],
-        ["Бренд", "Эковер"],
-        ["Назначение", "Дом"],
-        ["Наличие", "По городу"],
-      ],
+      specs: {
+        ru: [["Тип", "Каменная вата"], ["Бренд", "Эковер"], ["Назначение", "Дом"], ["Наличие", "По городу"]],
+        kz: [["Түрі", "Тас мақта"], ["Бренд", "Эковер"], ["Мақсаты", "Үй"], ["Бар-жоғы", "Қала бойынша"]],
+      },
     },
     isospan: {
       brand: "Изоспан",
@@ -278,12 +266,10 @@
         ru: "Мембраны и плёнки Изоспан в наличии.",
         kz: "Изоспан мембраналары мен үлдірлері бар.",
       },
-      specs: [
-        ["Тип", "Мембрана"],
-        ["Бренд", "Изоспан"],
-        ["Назначение", "Паро- и гидроизоляция"],
-        ["Наличие", "По городу"],
-      ],
+      specs: {
+        ru: [["Тип", "Мембрана"], ["Бренд", "Изоспан"], ["Назначение", "Паро- и гидроизоляция"], ["Наличие", "По городу"]],
+        kz: [["Түрі", "Мембрана"], ["Бренд", "Изоспан"], ["Мақсаты", "Бу және гидрооқшаулау"], ["Бар-жоғы", "Қала бойынша"]],
+      },
     },
   };
 
@@ -348,17 +334,68 @@
     if (scroll) view.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
+  function specRows(item) {
+    if (!item || !item.specs) return [];
+    if (Array.isArray(item.specs)) return item.specs;
+    return item.specs[lang()] || item.specs.ru || [];
+  }
+
+  function renderRelated(currentId) {
+    const grid = document.querySelector("[data-related]");
+    if (!grid) return;
+    const current = products[currentId];
+    const ids = Object.keys(products).filter(function (key) {
+      return key !== currentId;
+    });
+    ids.sort(function (a, b) {
+      const aSame = current && products[a].cat === current.cat ? 0 : 1;
+      const bSame = current && products[b].cat === current.cat ? 0 : 1;
+      return aSame - bSame;
+    });
+    const more = (global.MamyrI18n && MamyrI18n.t("prod.more")) || "Подробнее";
+    const price = (global.MamyrI18n && MamyrI18n.t("prod.price")) || "Цена по запросу";
+    grid.innerHTML = ids.slice(0, 4).map(function (key) {
+      const item = products[key];
+      return (
+        '<a class="product-card" href="product.html?id=' + key + '">' +
+        '<span class="product-card__media"><img src="' + item.image + '" alt="" width="320" height="240" loading="lazy" decoding="async" /></span>' +
+        '<span class="product-card__body">' +
+        '<span class="product-card__brand">' + item.brand + "</span>" +
+        '<span class="product-card__title">' + pick(item.title) + "</span>" +
+        '<span class="product-card__text">' + pick(item.lead) + "</span>" +
+        '<span class="product-card__foot"><span class="product-card__price">' + price + "</span>" +
+        '<span class="product-card__cta">' + more + "</span></span></span></a>"
+      );
+    }).join("");
+  }
+
   function applyProduct() {
     const root = document.querySelector("[data-product-page]");
     if (!root) return;
-    const id = new URLSearchParams(location.search).get("id") || "izoterm";
-    const item = products[id] || products.izoterm;
+    const raw = new URLSearchParams(location.search).get("id");
+    const id = raw || "izoterm";
+    const item = products[id];
+    const missing = root.querySelector("[data-product-missing]");
+    const layout = root.querySelector(".product-layout");
+    const relatedSection = document.querySelector("[data-related-section]");
+    if (!item) {
+      if (missing) missing.hidden = false;
+      if (layout) layout.hidden = true;
+      if (relatedSection) relatedSection.hidden = true;
+      const missingTitle = (global.MamyrI18n && MamyrI18n.t("prod.missing")) || "Товар не найден";
+      document.title = missingTitle + " — МАМЫР";
+      return;
+    }
+    if (missing) missing.hidden = true;
+    if (layout) layout.hidden = false;
+    if (relatedSection) relatedSection.hidden = false;
     const cat = categories[item.cat];
     const image = root.querySelector("[data-product-image]");
     const title = root.querySelector("[data-product-title]");
     const lead = root.querySelector("[data-product-lead]");
     const crumb = root.querySelector("[data-product-cat]");
     const specs = root.querySelector("[data-product-specs]");
+    const ask = root.querySelector("[data-product-ask]");
     if (image) {
       image.src = item.image;
       image.alt = pick(item.title);
@@ -372,8 +409,9 @@
       crumb.textContent = cat ? pick(cat.title) : "";
       crumb.href = "catalog.html#" + item.cat;
     }
+    if (ask) ask.href = "contacts.html?product=" + encodeURIComponent(id) + "#request";
     if (specs) {
-      specs.innerHTML = item.specs
+      specs.innerHTML = specRows(item)
         .map(function (row) {
           return (
             '<div class="product-spec"><strong>' +
@@ -385,6 +423,7 @@
         })
         .join("");
     }
+    renderRelated(id);
     document.title = pick(item.title) + " — МАМЫР";
   }
 
@@ -415,7 +454,7 @@
     if (catLink && cat) {
       catLink.href = "catalog.html#" + item.cat;
       catLink.textContent =
-        (lang() === "kz" ? "Санат: " : "Категория: ") + pick(cat.title);
+        ((global.MamyrI18n && MamyrI18n.t("brand.cat")) || "Категория: ") + pick(cat.title);
     }
     document.title = item.title + " — МАМЫР";
   }
@@ -436,5 +475,10 @@
     init(false);
   });
 
-  global.MamyrDestinations = { init: init };
+  global.MamyrDestinations = {
+    init: init,
+    getProduct: function (id) {
+      return products[id] || null;
+    },
+  };
 })(window);
