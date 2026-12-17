@@ -526,6 +526,12 @@
     const update = () => {
       queued = false;
       const y = window.scrollY || document.documentElement.scrollTop || 0;
+      if (window.matchMedia("(min-width: 961px)").matches) {
+        hidden = false;
+        document.documentElement.classList.remove("is-topbar-hidden");
+        lastY = y;
+        return;
+      }
       const delta = y - lastY;
 
       if (y <= 12) hidden = false;
