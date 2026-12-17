@@ -3277,3 +3277,21 @@ html[data-theme="dark"] .timeline__year {
     grid-template-columns: 1fr;
   }
 }
+
+/* html.js .reveal { opacity: 0 } сильнее .reveal.is-in, поэтому блок оставался невидимым */
+html.js .reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+html:not(.js) .reveal {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
