@@ -480,6 +480,110 @@
     });
   }
 
+  /* Всплывающая подсказка «Написать в WhatsApp» у телефонов (контакты, филиалы, карта).
+     На устройствах без hover — компактная кнопка WhatsApp под номером. */
+  function initWhatsAppHint() {
+    const TARGETS = '.contact-phone a[href^="tel:"], [data-wa], .map-popup a[href^="tel:"]';
+    const ICON =
+      '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.5 14.4c-.3-.1-1.6-.8-1.9-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-1.6-.8-2.7-1.5-3.7-3.3-.3-.5.3-.4.8-1.5.1-.2 0-.4 0-.5l-.8-2c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.3.8 3.1.7.5-.1 1.6-.6 1.8-1.3.2-.6.2-1.2.1-1.3-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.7 14.9L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>';
+    const label = () => t("wa.write", "Написать в WhatsApp");
+    const digitsOf = (el) => {
+      const own = el.getAttribute("data-wa");
+      if (own) return own.replace(/\D/g, "");
+      return (el.getAttribute("href") || "").replace(/\D/g, "");
+    };
+    const waUrl = (el) => {
+      const digits = digitsOf(el);
+      return digits ? "https://wa.me/" + digits : "";
+    };
+
+    /* Сенсорные экраны: кнопка под номером на карточках контактов */
+    const canHover = window.matchMedia("(hover: hover)").matches;
+    const chips = [];
+    document.querySelectorAll('.contact-phone a[href^="tel:"]').forEach((link) => {
+      const chip = document.createElement("a");
+      chip.className = "contact-phone__wa";
+      chip.target = "_blank";
+      chip.rel = "noopener";
+      chip.href = waUrl(link);
+      chip.innerHTML = ICON + "<span></span>";
+      link.insertAdjacentElement("afterend", chip);
+      chips.push(chip);
+    });
+    const paintChips = () => chips.forEach((chip) => (chip.lastChild.textContent = label()));
+    paintChips();
+    document.addEventListener("mamyr:lang", paintChips);
+
+    if (!canHover) return;
+
+    const hint = document.createElement("a");
+    hint.className = "wa-hint";
+    hint.target = "_blank";
+    hint.rel = "noopener";
+    hint.setAttribute("role", "tooltip");
+    hint.innerHTML = ICON + "<span></span>";
+    document.body.appendChild(hint);
+
+    let current = null;
+    let hideTimer = 0;
+
+    const hide = () => {
+      clearTimeout(hideTimer);
+      hint.classList.remove("is-open");
+      current = null;
+    };
+    const scheduleHide = () => {
+      clearTimeout(hideTimer);
+      hideTimer = setTimeout(hide, 220);
+    };
+    const show = (el) => {
+      const url = waUrl(el);
+      if (!url) return;
+      clearTimeout(hideTimer);
+      current = el;
+      hint.href = url;
+      hint.lastChild.textContent = label();
+      hint.classList.add("is-open");
+      const r = el.getBoundingClientRect();
+      const w = hint.offsetWidth;
+      const h = hint.offsetHeight;
+      const gap = 10;
+      const above = r.top - h - gap >= 8;
+      const left = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), window.innerWidth - w - 8);
+      hint.dataset.pos = above ? "top" : "bottom";
+      hint.style.left = Math.round(left) + "px";
+      hint.style.top = Math.round(above ? r.top - h - gap : r.bottom + gap) + "px";
+      hint.style.setProperty("--arrow-x", Math.round(r.left + r.width / 2 - left) + "px");
+    };
+
+    document.addEventListener("mouseover", (e) => {
+      const el = e.target.closest ? e.target.closest(TARGETS) : null;
+      if (el) show(el);
+      else if (e.target === hint || hint.contains(e.target)) clearTimeout(hideTimer);
+    });
+    document.addEventListener("mouseout", (e) => {
+      if (!current) return;
+      const to = e.relatedTarget;
+      if (to && (current.contains(to) || hint.contains(to))) return;
+      if (e.target.closest && (e.target.closest(TARGETS) === current || hint.contains(e.target))) scheduleHide();
+    });
+    document.addEventListener("focusin", (e) => {
+      const el = e.target.closest ? e.target.closest(TARGETS) : null;
+      if (el) show(el);
+    });
+    document.addEventListener("focusout", (e) => {
+      if (current && e.target.closest && e.target.closest(TARGETS) === current) scheduleHide();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") hide();
+    });
+    window.addEventListener("scroll", hide, { passive: true });
+    window.addEventListener("resize", hide, { passive: true });
+    document.addEventListener("mamyr:lang", () => {
+      hint.lastChild.textContent = label();
+    });
+  }
+
   function initLeadPrefill() {
     const id = new URLSearchParams(location.search).get("product");
     const field = document.querySelector('form[data-demo-form] [name="message"]');
@@ -502,9 +606,8 @@
   function initSmartTopbar() {
     const topbar = document.querySelector(".topbar");
     if (!topbar) return;
-    const narrow = window.matchMedia("(max-width: 960px)");
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (!narrow.matches || reduced.matches) return;
+    if (reduced.matches) return;
 
     let lastY = window.scrollY || 0;
     let hidden = false;
@@ -557,6 +660,7 @@
     if (window.MamyrI18n) MamyrI18n.init();
     initBranchPhones();
     initSocial();
+    initWhatsAppHint();
     initLeadPrefill();
     applyChromeLabels();
     document.addEventListener("mamyr:lang", () => {

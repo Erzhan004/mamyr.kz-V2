@@ -54,7 +54,7 @@
   --ink-mute: #5a645e;
   --line: rgba(0, 58, 17, 0.12);
   --shadow: 0 12px 36px rgba(0, 58, 17, 0.08);
-  --header-bg: rgba(243, 241, 235, 0.94);
+  --header-bg: rgba(244, 247, 244, 0.94);
   --card-shine: rgba(255, 255, 255, 0.75);
   --wash-a: rgba(245, 193, 70, 0.14);
   --wash-b: rgba(0, 58, 17, 0.05);
@@ -88,7 +88,7 @@ html[data-theme="dark"] {
   --shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
   --header-bg: rgba(17, 23, 20, 0.94);
   --card-shine: rgba(255, 255, 255, 0.03);
-  --wash-a: rgba(196, 164, 107, 0.08);
+  --wash-a: rgba(245, 193, 70, 0.07);
   --wash-b: rgba(120, 150, 130, 0.05);
   --media-bg: #151c19;
   --gold: #f5c146;
@@ -599,9 +599,9 @@ html[data-theme="dark"] .mobile-nav .logo__full--for-dark {
 /* ---------- Hero ---------- */
 .hero {
   position: relative;
-  min-height: min(88vh, 760px);
+  min-height: min(80vh, 680px);
   display: grid;
-  align-items: end;
+  align-items: center;
   color: #fff;
   overflow: hidden;
   background: var(--brand);
@@ -637,9 +637,24 @@ html[data-theme="dark"] .mobile-nav .logo__full--for-dark {
 
 .hero__logo {
   display: block;
-  width: min(420px, 88vw);
+  width: min(300px, 74vw);
+  max-width: none;
   height: auto;
-  margin-bottom: 1.35rem;
+  aspect-ratio: 506 / 172;
+  margin-bottom: 0.7rem;
+}
+
+/* Крупный полупрозрачный знак на фоне, как в исходном макете */
+.hero__mark {
+  position: absolute;
+  right: max(-28px, calc(50% - 630px));
+  top: 50%;
+  width: min(42vw, 380px);
+  height: auto;
+  opacity: 0.22;
+  transform: translateY(-52%) rotate(-6deg);
+  filter: blur(1.5px) drop-shadow(0 18px 40px rgba(0, 0, 0, 0.28));
+  animation: floaty-hero 12s ease-in-out infinite;
 }
 
 .hero__wash {
@@ -653,12 +668,12 @@ html[data-theme="dark"] .mobile-nav .logo__full--for-dark {
 .hero__content {
   position: relative;
   z-index: 1;
-  padding: 4.5rem 0 4rem;
+  padding: 3.5rem 0 3.25rem;
   max-width: 720px;
 }
 
 .hero__brand {
-  display: inline-block;
+  display: block;
   font-family: var(--serif);
   font-size: clamp(2.8rem, 7vw, 4.6rem);
   font-weight: 650;
@@ -718,6 +733,62 @@ html[data-theme="dark"] .mobile-nav .logo__full--for-dark {
 .hero__stat span {
   font-size: 0.85rem;
   color: rgba(255, 255, 255, 0.65);
+}
+
+/* Широкий экран: слева текст и кнопки, справа аккуратная панель с цифрами */
+@media (min-width: 961px) {
+  .hero__content {
+    max-width: none;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    column-gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: center;
+  }
+
+  .hero__content > * {
+    grid-column: 1;
+  }
+
+  .hero__content > .hero__stats {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    align-self: center;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 0;
+    margin-top: 0;
+    padding: 0.35rem 1.6rem;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: var(--radius);
+    background: rgba(0, 26, 8, 0.4);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.25);
+  }
+
+  .hero__stat {
+    display: grid;
+    grid-template-columns: minmax(6.5rem, auto) 1fr;
+    align-items: center;
+    gap: 1.1rem;
+    padding: 1.15rem 0;
+  }
+
+  .hero__stat + .hero__stat {
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .hero__stat strong {
+    font-size: 2.1rem;
+    line-height: 1;
+    color: var(--gold);
+  }
+
+  .hero__stat span {
+    font-size: 0.92rem;
+    line-height: 1.4;
+    color: rgba(255, 255, 255, 0.78);
+  }
 }
 
 /* ---------- Sections ---------- */
@@ -1367,23 +1438,23 @@ html[data-theme="dark"] .section__eyebrow {
 }
 
 .promo-card--a {
-  border-top: 3px solid #9a7b45;
+  border-top: 3px solid var(--gold);
 }
 
 .promo-card--b {
-  border-top: 3px solid #4a6354;
+  border-top: 3px solid var(--brand-soft);
 }
 
 .promo-card--c {
-  border-top: 3px solid #7e6334;
+  border-top: 3px solid var(--gold-soft);
 }
 
 .promo-card--d {
-  border-top: 3px solid #2a4634;
+  border-top: 3px solid var(--brand-mute);
 }
 
 .promo-card--e {
-  border-top: 3px solid #b89a62;
+  border-top: 3px solid var(--gold);
 }
 
 /* ---------- Why / features ---------- */
@@ -2542,7 +2613,8 @@ html.js .reveal {
     transform: none;
   }
 
-  .hero__logo {
+  .hero__logo,
+  .hero__mark {
     animation: none !important;
   }
 }
@@ -2633,6 +2705,7 @@ html.js .reveal {
 /* ---------- Responsive ---------- */
 /* Mid desktop: keep 3-up rows so mosaic never leaves a hole */
 @media (min-width: 961px) {
+  /* Топбар уезжает вместе со страницей, шапка липнет к самому верху без щели */
   .topbar {
     position: static;
   }
@@ -2641,13 +2714,22 @@ html.js .reveal {
     transform: none;
   }
 
+  .header,
   html.is-topbar-hidden .header {
     top: 0;
   }
 
-  .cats--puzzle .cat:nth-child(1),
-  .cats--puzzle .cat:nth-child(2) {
-    grid-column: span 6;
+  html {
+    scroll-padding-top: calc(var(--header-h) + 16px);
+  }
+
+  /* 11 карточек одного размера: три в ряд, последние две по центру */
+  .cats--puzzle .cat:nth-child(10) {
+    grid-column: 3 / span 4;
+  }
+
+  .cats--puzzle .cat:nth-child(11) {
+    grid-column: 7 / span 4;
   }
 }
 
@@ -2696,7 +2778,7 @@ html.js .reveal {
   }
 
   .cats--puzzle {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(12, minmax(0, 1fr));
   }
 
   .cats--puzzle .cat,
@@ -2704,16 +2786,13 @@ html.js .reveal {
   .cats--puzzle .cat--glass,
   .cats--puzzle .cat:nth-child(1),
   .cats--puzzle .cat:nth-child(2) {
-    grid-column: span 3 !important;
+    grid-column: span 6 !important;
     grid-row: auto !important;
   }
 
+  /* Одиннадцатая карточка того же размера, по центру последнего ряда */
   .cats--puzzle .cat:last-child:nth-child(odd) {
-    grid-column: span 6 !important;
-  }
-
-  .cats--puzzle .cat:last-child:nth-child(odd) {
-    grid-column: 1 / -1 !important;
+    grid-column: 4 / span 6 !important;
   }
 
   .products {
@@ -2964,8 +3043,15 @@ html.js .reveal {
   }
 
   .hero__logo {
-    width: min(320px, 88vw);
-    margin-bottom: 1rem;
+    width: min(240px, 70vw);
+    margin-bottom: 0.6rem;
+  }
+
+  .hero__mark {
+    width: min(58vw, 220px);
+    right: -18px;
+    opacity: 0.18;
+    top: 42%;
   }
 
   .hero__content {
@@ -3324,4 +3410,134 @@ html:not(.js) .reveal {
 
 [hidden] {
   display: none !important;
+}
+
+
+/* ---------- WhatsApp hint at phone numbers ---------- */
+.wa-hint {
+  position: fixed;
+  z-index: 300;
+  left: 0;
+  top: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.9rem 0.55rem 0.6rem;
+  border-radius: 999px;
+  background: var(--brand);
+  color: #fff;
+  border: 1px solid rgba(245, 193, 70, 0.4);
+  box-shadow: 0 10px 28px rgba(0, 20, 6, 0.28);
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(4px);
+  transition: opacity 0.16s ease, transform 0.16s ease, visibility 0s linear 0.16s;
+}
+
+.wa-hint[data-pos="bottom"] {
+  transform: translateY(-4px);
+}
+
+.wa-hint.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: none;
+  transition-delay: 0s;
+}
+
+.wa-hint:hover {
+  background: var(--brand-soft);
+  color: #fff;
+}
+
+.wa-hint svg,
+.contact-phone__wa svg {
+  flex: 0 0 auto;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0.3rem;
+  border-radius: 50%;
+  background: #25d366;
+  fill: #fff;
+}
+
+/* мостик над зазором, чтобы подсказка не пропадала при перемещении курсора */
+.wa-hint::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 12px;
+}
+
+.wa-hint[data-pos="top"]::before {
+  top: 100%;
+}
+
+.wa-hint[data-pos="bottom"]::before {
+  bottom: 100%;
+}
+
+/* стрелка */
+.wa-hint::after {
+  content: "";
+  position: absolute;
+  left: var(--arrow-x, 50%);
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  background: var(--brand);
+  border: 1px solid rgba(245, 193, 70, 0.4);
+  transform: rotate(45deg);
+}
+
+.wa-hint[data-pos="top"]::after {
+  bottom: -6px;
+  border-top: 0;
+  border-left: 0;
+}
+
+.wa-hint[data-pos="bottom"]::after {
+  top: -6px;
+  border-bottom: 0;
+  border-right: 0;
+}
+
+/* Кнопка WhatsApp для устройств без hover (на десктопе скрыта) */
+.contact-phone__wa {
+  display: none;
+}
+
+@media (hover: none) {
+  .contact-phone__wa {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-top: 0.6rem;
+    min-height: 44px;
+    padding: 0.3rem 0.9rem 0.3rem 0.4rem;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    color: var(--green);
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .contact-phone a.contact-phone__wa {
+    font-size: 0.88rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wa-hint {
+    transition: none;
+  }
 }

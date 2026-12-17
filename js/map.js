@@ -433,7 +433,9 @@
           '<div class="branch-card__addr">' +
           (b.address[lang] || b.address.ru) +
           "</div>" +
-          '<span class="branch-card__phone">' +
+          '<span class="branch-card__phone" data-wa="' +
+          String(b.phoneHref || "").replace(/\D/g, "") +
+          '">' +
           b.phone +
           (b.whatsapp ? " · WhatsApp" : "") +
           "</span></button>"
