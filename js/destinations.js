@@ -335,7 +335,9 @@
   }
 
   function specRows(item) {
-    if (!item || !item.specs) return [];
+    if (!item) return [];
+    if (lang() === "kz" && Array.isArray(item.specsKz)) return item.specsKz;
+    if (!item.specs) return [];
     if (Array.isArray(item.specs)) return item.specs;
     return item.specs[lang()] || item.specs.ru || [];
   }
@@ -343,30 +345,10 @@
   function renderRelated(currentId) {
     const grid = document.querySelector("[data-related]");
     if (!grid) return;
-    const current = products[currentId];
-    const ids = Object.keys(products).filter(function (key) {
-      return key !== currentId;
+    grid.querySelectorAll(".product-card").forEach(function (card) {
+      const href = card.getAttribute("href") || "";
+      card.hidden = href.indexOf("id=" + currentId) !== -1;
     });
-    ids.sort(function (a, b) {
-      const aSame = current && products[a].cat === current.cat ? 0 : 1;
-      const bSame = current && products[b].cat === current.cat ? 0 : 1;
-      return aSame - bSame;
-    });
-    const more = (global.MamyrI18n && MamyrI18n.t("prod.more")) || "Подробнее";
-    const price = (global.MamyrI18n && MamyrI18n.t("prod.price")) || "Цена по запросу";
-    grid.innerHTML = ids.slice(0, 4).map(function (key) {
-      const item = products[key];
-      return (
-        '<a class="product-card" href="product.html?id=' + key + '">' +
-        '<span class="product-card__media"><img src="' + item.image + '" alt="" width="320" height="240" loading="lazy" decoding="async" /></span>' +
-        '<span class="product-card__body">' +
-        '<span class="product-card__brand">' + item.brand + "</span>" +
-        '<span class="product-card__title">' + pick(item.title) + "</span>" +
-        '<span class="product-card__text">' + pick(item.lead) + "</span>" +
-        '<span class="product-card__foot"><span class="product-card__price">' + price + "</span>" +
-        '<span class="product-card__cta">' + more + "</span></span></span></a>"
-      );
-    }).join("");
   }
 
   function applyProduct() {
