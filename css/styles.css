@@ -91,6 +91,7 @@ html[data-theme="dark"] {
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--topbar-h) + var(--header-h) + 16px);
 }
 
 body {
@@ -2448,7 +2449,7 @@ html[data-theme="dark"] .product-card:hover {
   }
 }
 
-.reveal {
+html.js .reveal {
   opacity: 0;
   transform: translateY(18px);
   transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
@@ -2615,15 +2616,23 @@ html[data-theme="dark"] .product-card:hover {
 
 /* ---------- Responsive ---------- */
 /* Mid desktop: keep 3-up rows so mosaic never leaves a hole */
-@media (max-width: 1199px) and (min-width: 961px) {
-  .cats--puzzle .cat,
-  .cats--puzzle .cat--stone,
-  .cats--puzzle .cat--glass,
-  .cats--puzzle .cat:nth-child(1),
-  .cats--puzzle .cat:nth-child(2) {
-    grid-column: span 4;
+@media (min-width: 961px) {
+  .topbar {
+    position: static;
   }
 
+  html.is-topbar-hidden .topbar {
+    transform: none;
+  }
+
+  html.is-topbar-hidden .header {
+    top: 0;
+  }
+
+  .cats--puzzle .cat:nth-child(1),
+  .cats--puzzle .cat:nth-child(2) {
+    grid-column: span 6;
+  }
 }
 
 @media (min-width: 1100px) {
@@ -2684,7 +2693,7 @@ html[data-theme="dark"] .product-card:hover {
   }
 
   .cats--puzzle .cat:last-child:nth-child(odd) {
-    grid-column: span 3 !important;
+    grid-column: span 6 !important;
   }
 
   .products {
@@ -3061,8 +3070,11 @@ html[data-theme="dark"] .product-card:hover {
 }
 
 .category-view,
-#history {
-  scroll-margin-top: 120px;
+#history,
+#map,
+#products,
+#request {
+  scroll-margin-top: 0;
 }
 
 .category-view {
@@ -3187,8 +3199,14 @@ html[data-theme="dark"] .timeline__year {
   color: var(--gold-soft);
 }
 
-#request {
-  scroll-margin-top: calc(var(--topbar-h) + var(--header-h) + 16px);
+@media (max-width: 640px) {
+  .social__link,
+  .lang__btn,
+  .burger,
+  .header__phone-btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
 }
 
 .form__demo {

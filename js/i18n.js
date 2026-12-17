@@ -9,6 +9,12 @@
       "nav.about": "О компании",
       "nav.contacts": "Контакты",
       "nav.request": "Оставить заявку",
+      "nav.menu": "Меню",
+      "nav.close": "Закрыть",
+      "nav.call": "Позвонить",
+      "theme.toggle": "Переключить тему",
+      "theme.dark": "Тёмная",
+      "theme.light": "Светлая",
       "top.regions": "Все регионы",
       "top.almaty": "Алматы",
       "top.astana": "Астана",
@@ -158,6 +164,12 @@
       "nav.about": "Компания туралы",
       "nav.contacts": "Байланыс",
       "nav.request": "Өтінім қалдыру",
+      "nav.menu": "Мәзір",
+      "nav.close": "Жабу",
+      "nav.call": "Қоңырау шалу",
+      "theme.toggle": "Тақырыпты ауыстыру",
+      "theme.dark": "Қараңғы",
+      "theme.light": "Жарық",
       "top.regions": "Барлық өңірлер",
       "top.almaty": "Алматы",
       "top.astana": "Астана",
@@ -302,7 +314,21 @@
     },
   };
 
-  let lang = localStorage.getItem("mamyr-lang") || "ru";
+  function readStorage(key) {
+    try {
+      return localStorage.getItem(key);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function writeStorage(key, value) {
+    try {
+      localStorage.setItem(key, value);
+    } catch (e) {}
+  }
+
+  let lang = readStorage("mamyr-lang") || "ru";
 
   function lookup(key) {
     if (dict[lang] && Object.prototype.hasOwnProperty.call(dict[lang], key)) {
@@ -346,7 +372,7 @@
   function setLang(next) {
     if (!dict[next]) return;
     lang = next;
-    localStorage.setItem("mamyr-lang", lang);
+    writeStorage("mamyr-lang", lang);
     apply();
   }
 

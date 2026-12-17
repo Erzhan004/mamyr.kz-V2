@@ -83,8 +83,14 @@
     const trigger = document.createElement("button");
     trigger.type = "button";
     trigger.className = "fancy-select__trigger";
+    trigger.setAttribute("role", "combobox");
     trigger.setAttribute("aria-haspopup", "listbox");
     trigger.setAttribute("aria-expanded", "false");
+    const fieldLabel = select.id && document.querySelector('label[for="' + select.id + '"]');
+    if (fieldLabel) {
+      if (!fieldLabel.id) fieldLabel.id = select.id + "-label";
+      trigger.setAttribute("aria-labelledby", fieldLabel.id);
+    }
 
     const label = document.createElement("span");
     label.className = "fancy-select__label";

@@ -22,24 +22,80 @@
   function initMobileNav() {
     const burger = document.querySelector("[data-burger]");
     const nav = document.querySelector("[data-mobile-nav]");
-    const close = document.querySelector("[data-mobile-close]");
+    const closeBtn = document.querySelector("[data-mobile-close]");
     if (!burger || !nav) return;
+    if (!nav.id) nav.id = "mobile-nav";
+    burger.setAttribute("aria-controls", nav.id);
+    burger.setAttribute("aria-expanded", "false");
+    nav.setAttribute("role", "dialog");
+    nav.setAttribute("aria-modal", "true");
+    const panel = nav.querySelector(".mobile-nav__panel") || nav;
 
+    const focusable = () =>
+      [...panel.querySelectorAll("a, button, input, select, textarea, [tabindex]")].filter(
+        (el) => !el.hasAttribute("disabled") && el.tabIndex !== -1 && el.offsetParent !== null
+      );
+
+    let lastFocus = null;
     const open = () => {
+      lastFocus = document.activeElement;
       nav.classList.add("is-open");
+      burger.setAttribute("aria-expanded", "true");
       document.body.style.overflow = "hidden";
+      const items = focusable();
+      if (items[0]) items[0].focus();
     };
     const shut = () => {
       nav.classList.remove("is-open");
+      burger.setAttribute("aria-expanded", "false");
       document.body.style.overflow = "";
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
     };
 
-    burger.addEventListener("click", open);
-    if (close) close.addEventListener("click", shut);
+    burger.addEventListener("click", () => {
+      if (nav.classList.contains("is-open")) shut();
+      else open();
+    });
+    if (closeBtn) closeBtn.addEventListener("click", shut);
     nav.addEventListener("click", (e) => {
       if (e.target === nav) shut();
     });
     nav.querySelectorAll("a").forEach((a) => a.addEventListener("click", shut));
+    document.addEventListener("keydown", (e) => {
+      if (!nav.classList.contains("is-open")) return;
+      if (e.key === "Escape") {
+        e.preventDefault();
+        shut();
+        return;
+      }
+      if (e.key !== "Tab") return;
+      const items = focusable();
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    });
+  }
+
+  function applyChromeLabels() {
+    document.querySelectorAll("[data-burger]").forEach((el) => {
+      el.setAttribute("aria-label", t("nav.menu", "Меню"));
+    });
+    document.querySelectorAll("[data-mobile-close]").forEach((el) => {
+      el.setAttribute("aria-label", t("nav.close", "Закрыть"));
+    });
+    document.querySelectorAll(".header__phone-btn").forEach((el) => {
+      el.setAttribute("aria-label", t("nav.call", "Позвонить"));
+    });
+    document.querySelectorAll("[data-theme-toggle]").forEach((el) => {
+      el.setAttribute("aria-label", t("theme.toggle", "Переключить тему"));
+    });
   }
 
   function t(key, fallback) {
@@ -98,6 +154,17 @@
       control.setAttribute("aria-invalid", message ? "true" : "false");
     }
     if (err) {
+      err.setAttribute("role", "alert");
+      if (field) {
+        if (!err.id) err.id = (field.id || name) + "-error";
+        const described = (field.getAttribute("aria-describedby") || "")
+          .split(/\s+/)
+          .filter(Boolean);
+        if (!described.includes(err.id)) described.push(err.id);
+        field.setAttribute("aria-describedby", described.join(" "));
+        const trigger = field.closest(".fancy-select") && field.closest(".fancy-select").querySelector(".fancy-select__trigger");
+        if (trigger) trigger.setAttribute("aria-describedby", err.id);
+      }
       if (message) {
         err.hidden = false;
         err.textContent = message;
@@ -335,22 +402,41 @@
       btn.dataset.themeState = isDark ? "dark" : "light";
       const label = btn.querySelector(".theme-toggle__label");
       const icon = btn.querySelector(".theme-toggle__icon");
-      if (label) label.textContent = isDark ? "Light" : "Dark";
+      if (label) label.textContent = isDark ? t("theme.light", "Светлая") : t("theme.dark", "Тёмная");
       if (icon) icon.textContent = isDark ? "☀" : "☾";
     });
   }
 
+  function readStorage(key) {
+    try {
+      return localStorage.getItem(key);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function writeStorage(key, value) {
+    try {
+      localStorage.setItem(key, value);
+    } catch (e) {}
+  }
+
+  function preferredTheme() {
+    const saved = readStorage(THEME_KEY);
+    if (saved === "dark" || saved === "light") return saved;
+    if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) return "dark";
+    return "light";
+  }
+
   function initTheme() {
-    const saved = localStorage.getItem(THEME_KEY);
-    const initial = saved || "light";
-    applyTheme(initial);
+    applyTheme(preferredTheme());
 
     document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const current =
           document.documentElement.getAttribute("data-theme") || "light";
         const next = current === "dark" ? "light" : "dark";
-        localStorage.setItem(THEME_KEY, next);
+        writeStorage(THEME_KEY, next);
         applyTheme(next);
       });
     });
@@ -402,6 +488,9 @@
   function initSmartTopbar() {
     const topbar = document.querySelector(".topbar");
     if (!topbar) return;
+    const narrow = window.matchMedia("(max-width: 960px)");
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (!narrow.matches || reduced.matches) return;
 
     let lastY = window.scrollY || 0;
     let hidden = false;
@@ -449,6 +538,11 @@
     initBranchPhones();
     initSocial();
     initLeadPrefill();
+    applyChromeLabels();
+    document.addEventListener("mamyr:lang", () => {
+      applyChromeLabels();
+      applyTheme(document.documentElement.getAttribute("data-theme") || "light");
+    });
     initMobileNav();
     initSmartTopbar();
     initMasks();
