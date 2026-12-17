@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mamyr.kz/sitemap.xml

@@ -351,6 +351,23 @@
     });
   }
 
+  function initCatalogSearch() {
+    const input = document.querySelector("[data-catalog-search]");
+    if (!input) return;
+    const cards = () => document.querySelectorAll(".cats--puzzle .cat, #products .product-card");
+    input.addEventListener("input", () => {
+      const query = input.value.trim().toLowerCase();
+      if (!query && window.MamyrDestinations) {
+        MamyrDestinations.init(false);
+        return;
+      }
+      cards().forEach((card) => {
+        const text = card.textContent.replace(/\s+/g, " ").toLowerCase();
+        card.hidden = query.length > 0 && !text.includes(query);
+      });
+    });
+  }
+
   function initReveal() {
     const nodes = document.querySelectorAll(".reveal");
     if (!nodes.length) return;
@@ -547,6 +564,7 @@
     initSmartTopbar();
     initMasks();
     initStubs();
+    initCatalogSearch();
     initReveal();
     markActiveNav();
     if (window.MamyrMap) MamyrMap.init();
